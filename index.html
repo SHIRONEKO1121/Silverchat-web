@@ -127,87 +127,34 @@
     .btn-ghost:hover { text-decoration: underline; }
     .hero-note { margin-top: 16px; font-size: 13.5px; color: var(--text-muted); font-weight: 600; display: flex; align-items: center; gap: 6px; }
 
-    /* ---------- 手機 Mockup（重現長者端主頁） ---------- */
+    /* ---------- 手機截圖（新版 App UI 實拍） ---------- */
     .phone {
-        width: 320px; margin: 0 auto; background: var(--bg-color);
-        border-radius: 44px; padding: 14px;
+        width: 320px; margin: 0 auto; background: #FFFDF7;
+        border-radius: 44px; padding: 12px;
         box-shadow: var(--shadow-lg), inset 0 0 0 2px rgba(160, 120, 40, .1);
         position: relative;
     }
     .phone-screen {
-        background: var(--bg-color); border-radius: 32px; overflow: hidden;
-        padding: 16px 16px 16px; min-height: 580px;
-        display: flex; flex-direction: column;
+        border-radius: 32px; overflow: hidden;
+        background: var(--bg-color);
         border: 1px solid var(--card-line);
+        aspect-ratio: 500 / 757;
     }
-    .mock-status { text-align: center; font-size: 13.5px; font-weight: 800; color: var(--text-primary); }
-    .mock-toprow { display: flex; justify-content: space-between; align-items: flex-start; margin-top: 12px; }
-    .mock-date { font-size: 13px; font-weight: 700; color: var(--text-secondary); padding-top: 6px; }
-    .mock-widgets { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
-    .mock-weather {
-        background: #fff; border-radius: 999px; padding: 6px 14px;
-        display: flex; align-items: center; gap: 6px;
-        font-size: 14px; font-weight: 800; color: var(--text-primary);
-        box-shadow: var(--card-shadow); border: 1px solid var(--card-line);
+    .phone-screen img {
+        display: block; width: 100%; height: 100%; object-fit: cover;
     }
-    .mock-weather svg { width: 16px; height: 16px; stroke: var(--sun-deep); }
-    .mock-gear {
-        width: 34px; height: 34px; border-radius: 50%; background: #fff;
-        display: flex; align-items: center; justify-content: center;
-        box-shadow: var(--card-shadow); border: 1px solid var(--card-line);
+    /* 截圖切換小圓點 */
+    .shot-dots { display: flex; justify-content: center; gap: 8px; margin-top: 18px; }
+    .shot-dot {
+        width: 9px; height: 9px; border-radius: 50%; padding: 0;
+        border: none; cursor: pointer; background: rgba(160, 120, 40, .25);
+        transition: background .2s, transform .2s;
     }
-    .mock-gear svg { width: 16px; height: 16px; stroke: var(--text-primary); }
-    .mock-name { font-size: 24px; font-weight: 800; letter-spacing: -.01em; margin-top: 4px; }
-    .mock-hello { font-size: 21px; font-weight: 800; letter-spacing: -.01em; margin-top: 16px; display: flex; align-items: center; gap: 7px; }
-    .mock-hello svg { width: 20px; height: 20px; stroke: var(--sun-deep); }
-    .mock-sub2 { font-size: 12.5px; color: var(--text-secondary); font-weight: 600; margin-top: 6px; }
-    .mock-mic {
-        align-self: center; width: 108px; height: 108px; border-radius: 50%;
-        background: var(--sun-grad); display: flex; align-items: center; justify-content: center;
-        box-shadow: 0 0 0 13px rgba(248, 196, 84, .22), 0 0 56px 26px rgba(248, 196, 84, .38);
-        margin: 30px 0 20px;
+    .shot-dot[aria-current="true"] { background: var(--sun-deep); transform: scale(1.25); }
+    .shot-label {
+        text-align: center; margin-top: 10px; font-size: 13px;
+        color: var(--text-secondary); font-weight: 600; min-height: 20px;
     }
-    .mock-mic svg { width: 44px; height: 44px; stroke: #FFF7E6; }
-    .mock-hint { text-align: center; font-size: 12.5px; color: var(--text-secondary); font-weight: 600; margin-bottom: 16px; }
-    .mock-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .mock-card {
-        background: var(--card-bg); border-radius: 20px; padding: 16px 12px;
-        box-shadow: var(--card-shadow); border: 1px solid var(--card-line);
-        display: flex; flex-direction: column; gap: 9px; align-items: center;
-    }
-    .mock-card .ic {
-        width: 42px; height: 42px; border-radius: 50%;
-        display: flex; align-items: center; justify-content: center;
-    }
-    .mock-card .ic svg { width: 20px; height: 20px; }
-    .mock-card .ic-green { background: #E9F5EC; color: #3FA46F; }
-    .mock-card .ic-amber { background: #FBEFD2; color: #E9A319; }
-    .mock-card b { font-size: 15px; font-weight: 800; }
-    .mock-time {
-        margin-top: 12px; background: #F7E4C2; border-radius: 18px;
-        padding: 13px 16px; display: flex; align-items: center; gap: 10px;
-        border: 1px solid rgba(160, 120, 40, .1);
-    }
-    .mock-time .tt { flex: 1; min-width: 0; }
-    .mock-time .tt-top { display: flex; align-items: center; gap: 8px; }
-    .mock-time .tt-top b { font-size: 15px; font-weight: 800; }
-    .mock-pill {
-        background: linear-gradient(135deg, #F8C454, #F0A62B); color: #fff;
-        font-size: 11px; font-weight: 800; border-radius: 999px; padding: 2px 10px;
-    }
-    .mock-time .tt-sub {
-        display: block; font-size: 11.5px; color: var(--text-secondary); font-weight: 600; margin-top: 3px;
-        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .mock-time > svg { width: 18px; height: 18px; stroke: var(--text-secondary); flex-shrink: 0; }
-    .mock-sos {
-        margin-top: auto; background: var(--coral-grad); color: #fff;
-        border-radius: 18px; padding: 15px; text-align: center;
-        font-weight: 800; font-size: 15px; letter-spacing: .04em;
-        box-shadow: 0 10px 22px -8px rgba(241, 85, 69, .55);
-        display: flex; align-items: center; justify-content: center; gap: 8px;
-    }
-    .mock-sos svg { width: 18px; height: 18px; }
 
     /* ---------- 區塊通用 ---------- */
     section { padding: 88px 0; }
@@ -257,79 +204,6 @@
     .ts-points .pt-ic svg { width: 19px; height: 19px; }
     .ts-points b { display: block; font-size: 16px; font-weight: 800; }
     .ts-points span { display: block; font-size: 14px; color: var(--text-secondary); font-weight: 600; margin-top: 2px; line-height: 1.65; }
-
-    /* App 內 hs-header（白色圓形返回鍵 + 大標題） */
-    .ts-screen { gap: 12px; }
-    .ts-header { display: flex; align-items: center; gap: 12px; }
-    .ts-back {
-        flex: none; width: 40px; height: 40px; border-radius: 50%;
-        background: #fff; border: 1px solid #F3EAD9;
-        box-shadow: 0 10px 24px -10px rgba(160, 120, 40, .10);
-        display: flex; align-items: center; justify-content: center;
-    }
-    .ts-back svg { width: 19px; height: 19px; stroke: #221B10; }
-    .ts-title { font-size: 22px; font-weight: 800; color: #221B10; line-height: 1.2; }
-
-    /* App 內 .mem-hero（neu-flat） */
-    .ts-hero {
-        background: var(--card-bg); border: 1px solid var(--card-line);
-        box-shadow: var(--card-shadow); border-radius: 20px; padding: 16px 18px;
-    }
-    .ts-hero .ts-count { font-size: 14px; color: var(--text-secondary); font-weight: 700; }
-    .ts-hero .ts-count b { font-size: 24px; font-weight: 800; color: var(--text-primary); margin: 0 4px; }
-    .ts-hero .ts-sub { font-size: 12.5px; color: var(--text-secondary); font-weight: 600; margin-top: 5px;
-        white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-    /* App 內 .hub-cta（白卡 + sun-deep 圖示） */
-    .ts-hub {
-        background: var(--card-bg); border: 1px solid var(--card-line);
-        box-shadow: var(--card-shadow); border-radius: var(--radius);
-        display: flex; align-items: center; justify-content: center; gap: 8px;
-        padding: 13px 8px; font-size: 14px; font-weight: 800; color: var(--text-primary);
-    }
-    .ts-hub svg { width: 19px; height: 19px; stroke: var(--sun-deep); }
-
-    /* App 內 .btn-sun（暖陽漸變大圓掣） */
-    .ts-sun {
-        width: 100%; padding: 14px; border-radius: 999px; border: none; cursor: pointer;
-        font-family: inherit; font-size: 15px; font-weight: 800; letter-spacing: .02em;
-        color: #5C4308; background: var(--sun-grad);
-        box-shadow: 0 14px 36px -16px rgba(233, 163, 25, .48), inset 0 1px 0 rgba(255, 255, 255, .4);
-        display: flex; align-items: center; justify-content: center; gap: 9px;
-    }
-    .ts-sun svg { width: 19px; height: 19px; }
-
-    /* App 內 .mfilter-chip（active = 琥珀漸變白字） */
-    .ts-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
-    .ts-chip {
-        border: 2px solid #EFE4CE; background: #fff; border-radius: 999px;
-        padding: 6px 14px; font-size: 12px; font-weight: 700; color: var(--text-secondary);
-    }
-    .ts-chip.active {
-        background: linear-gradient(135deg, #F8C454, #F3AE24);
-        border-color: transparent; color: #fff;
-    }
-
-    /* App 內 .mem-card（年代膠囊 + 標題 + 預覽 + 日期/標籤） */
-    .ts-list { display: flex; flex-direction: column; gap: 12px; margin-top: 2px; }
-    .ts-card {
-        display: block; width: 100%; text-align: left;
-        background: #fff; border-radius: 18px; padding: 14px 16px;
-        border: 1px solid var(--card-line); box-shadow: var(--card-shadow);
-    }
-    .ts-era {
-        display: inline-block; background: #FBEED2; color: #A06B0A;
-        font-size: 10.5px; font-weight: 800; border-radius: 8px; padding: 3px 10px;
-    }
-    .ts-card-title { display: block; font-size: 14.5px; font-weight: 800; color: var(--text-primary); margin-top: 7px; }
-    .ts-card-preview { display: block; font-size: 12px; color: var(--text-secondary); font-weight: 600; margin-top: 3px;
-        white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .ts-card-bottom { display: flex; align-items: center; gap: 8px; margin-top: 9px; }
-    .ts-card-date { font-size: 11px; color: var(--text-secondary); font-weight: 600; }
-    .ts-tag {
-        display: inline-block; background: #F5EEDC; color: var(--text-secondary);
-        font-size: 10.5px; font-weight: 700; border-radius: 999px; padding: 2px 10px;
-    }
 
     /* ---------- 三端協作 ---------- */
     .roles { background: #fff; border-top: 1px solid var(--card-line); border-bottom: 1px solid var(--card-line); }
@@ -470,54 +344,16 @@
             </div>
         </div>
 
-        <!-- 手機 Mockup：長者端主頁（對照真實 App UI 以 CSS 重現） -->
-        <div class="phone" aria-hidden="true">
+        <!-- 手機截圖：新版 App UI（由 stage3/www #preview= 實拍） -->
+        <div class="phone">
             <div class="phone-screen">
-                <div class="mock-status">9:41</div>
-                <div class="mock-toprow">
-                    <span class="mock-date">8月8日 星期六</span>
-                    <div class="mock-widgets">
-                        <span class="mock-weather">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-                            28°
-                        </span>
-                        <span class="mock-gear">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
-                        </span>
-                    </div>
-                </div>
-                <div class="mock-name">陳伯</div>
-                <div class="mock-hello">早晨，陳伯！
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-                </div>
-                <div class="mock-sub2">今日多雲轉晴，最適合外出散步</div>
-                <div class="mock-mic">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
-                </div>
-                <div class="mock-hint">長按說話，鬆開發送</div>
-                <div class="mock-row">
-                    <div class="mock-card">
-                        <span class="ic ic-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>
-                        <b>我的健康</b>
-                    </div>
-                    <div class="mock-card">
-                        <span class="ic ic-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/></svg></span>
-                        <b>我的日程</b>
-                    </div>
-                </div>
-                <div class="mock-time">
-                    <div class="tt">
-                        <div class="tt-top"><b>我的時光</b><span class="mock-pill">12 段</span></div>
-                        <span class="tt-sub">第一日入船廠，師傅話我手太嫩…</span>
-                    </div>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-                </div>
-                <div class="mock-sos">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
-                    緊急求助
-                </div>
+                <img id="app-shot" src="assets/screenshots/elderly-home.webp"
+                     alt="SilverChat 愛耆易長者端主頁：早晨問候、語音對話、我的健康、我的日程、我的時光同緊急求助"
+                     width="500" height="757" fetchpriority="high">
             </div>
         </div>
+        <div class="shot-dots" id="shot-dots" role="group" aria-label="切換 App 畫面"></div>
+        <div class="shot-label" id="shot-label"></div>
     </div>
 </header>
 
@@ -603,53 +439,12 @@
             </ul>
         </div>
 
-        <!-- 手機 Mockup：我的時光（時光牆），結構與樣式對照 stage3/www 真實 App -->
-        <div class="phone" aria-hidden="true">
-            <div class="phone-screen ts-screen">
-                <div class="ts-header">
-                    <span class="ts-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></span>
-                    <span class="ts-title">我的時光</span>
-                </div>
-                <div class="ts-hero">
-                    <div class="ts-count">已收藏 <b>3</b> 塊時光碎片</div>
-                    <div class="ts-sub">細個住喺深水埗，每逢禮拜六阿媽會俾兩毫子我…</div>
-                </div>
-                <div class="ts-hub">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
-                    <span>回憶地圖</span>
-                </div>
-                <button class="ts-sun" type="button">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
-                    <span>開始講段新回憶</span>
-                </button>
-                <div class="ts-filters">
-                    <span class="ts-chip active">全部</span>
-                    <span class="ts-chip">童年</span>
-                    <span class="ts-chip">家人</span>
-                    <span class="ts-chip">工作</span>
-                    <span class="ts-chip">其他</span>
-                </div>
-                <div class="ts-list">
-                    <div class="ts-card">
-                        <span class="ts-era">童年</span>
-                        <span class="ts-card-title">兩毫子艇仔粉</span>
-                        <span class="ts-card-preview">細個住喺深水埗，每逢禮拜六阿媽會俾兩毫子我落街…</span>
-                        <span class="ts-card-bottom">
-                            <span class="ts-card-date">2026年9月12日</span>
-                            <span class="ts-tag">童年</span>
-                            <span class="ts-tag">深水埗</span>
-                        </span>
-                    </div>
-                    <div class="ts-card">
-                        <span class="ts-era">家人</span>
-                        <span class="ts-card-title">阿女第一次叫爸爸</span>
-                        <span class="ts-card-preview">嗰晚放工返到屋企，阿女瞓喺床度突然叫咗聲爸爸…</span>
-                        <span class="ts-card-bottom">
-                            <span class="ts-card-date">2026年9月20日</span>
-                            <span class="ts-tag">家人</span>
-                        </span>
-                    </div>
-                </div>
+        <!-- 手機截圖：新版「我的時光」（由 stage3/www #preview=tf-hub-screen 實拍） -->
+        <div class="phone">
+            <div class="phone-screen">
+                <img src="assets/screenshots/time-fragments.webp"
+                     alt="SilverChat 愛耆易「我的時光」新版畫面：路線圖下一站、講新回憶、回憶地圖同時光碎片卡"
+                     width="500" height="757" loading="lazy">
             </div>
         </div>
     </div>
@@ -782,5 +577,57 @@
     </div>
 </footer>
 
+<script>
+// Hero 手機截圖輪播：由新版 App UI 實拍，輪流展示長者／時光碎片／家人／社工端
+(function () {
+    var shots = [
+        { src: 'assets/screenshots/elderly-home.webp',
+          alt: 'SilverChat 愛耆易長者端主頁：早晨問候、語音對話、我的健康、我的日程、我的時光同緊急求助',
+          label: '長者端主頁' },
+        { src: 'assets/screenshots/time-fragments.webp',
+          alt: 'SilverChat 愛耆易「我的時光」：路線圖下一站、講新回憶、回憶地圖同時光碎片卡',
+          label: '我的時光 · 時光碎片' },
+        { src: 'assets/screenshots/family-home.webp',
+          alt: 'SilverChat 愛耆易家人端主頁：查看長者狀況、覆診管理、溝通通報回顧、長者的故事',
+          label: '家人端主頁' },
+        { src: 'assets/screenshots/social-worker-home.webp',
+          alt: 'SilverChat 愛耆易社工端主頁：今日、個案、警報、設定',
+          label: '社工端主頁' }
+    ];
+    var img = document.getElementById('app-shot');
+    var dots = document.getElementById('shot-dots');
+    var label = document.getElementById('shot-label');
+    if (!img || !dots || !label) return;
+    var i = 0, timer = null;
+    var buttons = [];
+
+    function show(n) {
+        i = (n + shots.length) % shots.length;
+        var s = shots[i];
+        img.src = s.src;
+        img.alt = s.alt;
+        label.textContent = s.label;
+        buttons.forEach(function (b, k) { b.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+    }
+    function restart() {
+        if (timer) clearInterval(timer);
+        // 尊重「減少動態效果」偏好：唔自動輪播
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        timer = setInterval(function () { show(i + 1); }, 5000);
+    }
+    shots.forEach(function (s, k) {
+        // 預先解碼，切換時唔會閃
+        var pre = new Image(); pre.src = s.src;
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'shot-dot';
+        b.setAttribute('aria-label', '顯示' + s.label);
+        b.addEventListener('click', function () { show(k); restart(); });
+        dots.appendChild(b);
+        buttons.push(b);
+    });
+    show(0);
+    restart();
+})();
+</script>
 </body>
 </html>
