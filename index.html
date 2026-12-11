@@ -31,14 +31,19 @@
         --card-shadow: 0 10px 24px -10px rgba(160, 120, 40, .1), 0 2px 6px -2px rgba(160, 120, 40, .06);
         --shadow-lg: 0 20px 50px rgba(160, 120, 40, .16);
         --ease-out-strong: cubic-bezier(.23, 1, .32, 1);
+        /* 字體大小倍率：由導覽列「字體」掣控制，兩頁共用 */
+        --font-scale: 1;
     }
+    html[data-fs="small"] { --font-scale: .9; }
+    html[data-fs="large"] { --font-scale: 1.15; }
+    html { font-size: calc(16px * var(--font-scale)); }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 
     /* sticky nav 會遮住錨點標題，所有 section 落地時預留導覽列高度 */
-    section[id], header[id] { scroll-margin-top: 84px; }
+    section[id], header[id] { scroll-margin-top: 96px; }
 
     body {
         font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "PingFang SC",
@@ -63,24 +68,48 @@
     }
     .nav-inner {
         display: flex; align-items: center; justify-content: space-between;
-        height: 68px;
+        gap: 12px; min-height: 68px; padding-top: 8px; padding-bottom: 8px;
     }
     .nav-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text-primary); }
     .nav-brand img { width: 40px; height: 40px; border-radius: 12px; }
-    .nav-brand .name { font-weight: 800; font-size: 18px; letter-spacing: -.01em; }
-    .nav-brand .name small { display: block; font-size: 11px; font-weight: 600; color: var(--text-secondary); letter-spacing: .06em; }
-    .nav-links { display: flex; align-items: center; gap: 28px; }
-    .nav-links a { text-decoration: none; color: var(--text-secondary); font-weight: 600; font-size: 15px; transition: color .2s; }
+    .nav-brand .name { font-weight: 800; font-size: calc(var(--font-scale) * 18px); letter-spacing: -.01em; }
+    .nav-brand .name small { display: block; font-size: calc(var(--font-scale) * 11px); font-weight: 600; color: var(--text-secondary); letter-spacing: .06em; }
+    .nav-links { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; justify-content: flex-end; }
+    .nav-links a { text-decoration: none; color: var(--text-secondary); font-weight: 600; font-size: calc(var(--font-scale) * 15px); transition: color .2s; }
     .nav-links a:hover { color: var(--accent-color); }
     .nav-cta {
         display: inline-flex; align-items: center; gap: 8px;
         background: var(--sun-grad); color: #4A3200;
-        font-weight: 800; font-size: 15px; text-decoration: none;
+        font-weight: 800; font-size: calc(var(--font-scale) * 15px); text-decoration: none;
         padding: 10px 22px; border-radius: 999px;
         box-shadow: 0 6px 16px -6px rgba(217, 142, 31, .45);
         transition: transform .2s var(--ease-out-strong), box-shadow .2s;
     }
     .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 10px 22px -6px rgba(217, 142, 31, .55); }
+
+    /* ---------- 導覽列：字體大小切換 ---------- */
+    .fs-picker {
+        display: inline-flex; align-items: center; gap: 2px;
+        background: rgba(255, 255, 255, .75);
+        border: 1px solid rgba(160, 120, 40, .2);
+        border-radius: 999px; padding: 3px;
+    }
+    .fs-picker-label {
+        /* 固定級數，唔跟倍率放大，避免導覽列喺手機撐闊 */
+        font-size: 12px; font-weight: 700;
+        color: var(--text-secondary); padding: 0 6px 0 9px;
+    }
+    .fs-btn {
+        border: none; background: transparent; cursor: pointer;
+        /* 固定級數：揀字體嘅掣本身唔應該跟住放大 */
+        font-family: inherit; font-size: 13px; font-weight: 800; color: var(--text-secondary);
+        min-width: 28px; height: 28px; border-radius: 999px;
+        transition: background .18s, color .18s;
+        -webkit-tap-highlight-color: transparent;
+    }
+    .fs-btn:hover { background: rgba(240, 160, 40, .18); }
+    .fs-btn[aria-pressed="true"] { background: var(--sun-deep); color: #fff; }
+    .fs-btn:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
 
     /* ---------- Hero ---------- */
     .hero { padding: 88px 0 96px; position: relative; overflow: hidden; }
@@ -96,23 +125,23 @@
     .hero-badge {
         display: inline-flex; align-items: center; gap: 8px;
         background: rgba(246, 183, 60, .16); color: var(--accent-color);
-        font-weight: 700; font-size: 14px; padding: 7px 16px; border-radius: 999px;
+        font-weight: 700; font-size: calc(var(--font-scale) * 14px); padding: 7px 16px; border-radius: 999px;
         border: 1px solid rgba(246, 183, 60, .35);
     }
     .hero h1 {
-        font-size: clamp(38px, 5.2vw, 58px); font-weight: 800; letter-spacing: -.02em;
+        font-size: calc(var(--font-scale) * clamp(38px, 5.2vw, 58px)); font-weight: 800; letter-spacing: -.02em;
         line-height: 1.18; margin: 22px 0 18px;
     }
     .hero h1 .sun {
         background: var(--sun-grad);
         -webkit-background-clip: text; background-clip: text; color: transparent;
     }
-    .hero p.lead { font-size: 19px; color: var(--text-secondary); font-weight: 600; max-width: 480px; }
+    .hero p.lead { font-size: calc(var(--font-scale) * 19px); color: var(--text-secondary); font-weight: 600; max-width: 480px; }
     .hero-actions { display: flex; align-items: center; gap: 16px; margin-top: 34px; flex-wrap: wrap; }
     .btn-primary {
         display: inline-flex; align-items: center; gap: 10px;
         background: var(--sun-grad); color: #4A3200;
-        font-weight: 800; font-size: 17px; text-decoration: none;
+        font-weight: 800; font-size: calc(var(--font-scale) * 17px); text-decoration: none;
         padding: 16px 32px; border-radius: 999px; border: none; cursor: pointer;
         box-shadow: 0 10px 24px -8px rgba(217, 142, 31, .5);
         transition: transform .2s var(--ease-out-strong), box-shadow .2s;
@@ -121,11 +150,11 @@
     .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -8px rgba(217, 142, 31, .6); }
     .btn-ghost {
         display: inline-flex; align-items: center; gap: 8px;
-        color: var(--accent-color); font-weight: 700; font-size: 16px; text-decoration: none;
+        color: var(--accent-color); font-weight: 700; font-size: calc(var(--font-scale) * 16px); text-decoration: none;
         padding: 14px 8px;
     }
     .btn-ghost:hover { text-decoration: underline; }
-    .hero-note { margin-top: 16px; font-size: 13.5px; color: var(--text-muted); font-weight: 600; display: flex; align-items: center; gap: 6px; }
+    .hero-note { margin-top: 16px; font-size: calc(var(--font-scale) * 13.5px); color: var(--text-muted); font-weight: 600; display: flex; align-items: center; gap: 6px; }
 
     /* ---------- 手機截圖（新版 App UI 實拍） ---------- */
     .phone {
@@ -152,7 +181,7 @@
     }
     .shot-dot[aria-current="true"] { background: var(--sun-deep); transform: scale(1.25); }
     .shot-label {
-        text-align: center; margin-top: 10px; font-size: 13px;
+        text-align: center; margin-top: 10px; font-size: calc(var(--font-scale) * 13px);
         color: var(--text-secondary); font-weight: 600; min-height: 20px;
     }
 
@@ -160,11 +189,11 @@
     section { padding: 88px 0; }
     .sec-head { text-align: center; max-width: 640px; margin: 0 auto 52px; }
     .sec-head .kicker {
-        display: inline-block; font-size: 13.5px; font-weight: 800; letter-spacing: .12em;
+        display: inline-block; font-size: calc(var(--font-scale) * 13.5px); font-weight: 800; letter-spacing: .12em;
         color: var(--accent-color); text-transform: uppercase; margin-bottom: 12px;
     }
-    .sec-head h2 { font-size: clamp(28px, 3.6vw, 40px); font-weight: 800; letter-spacing: -.02em; line-height: 1.25; }
-    .sec-head p { margin-top: 14px; font-size: 17px; color: var(--text-secondary); font-weight: 600; }
+    .sec-head h2 { font-size: calc(var(--font-scale) * clamp(28px, 3.6vw, 40px)); font-weight: 800; letter-spacing: -.02em; line-height: 1.25; }
+    .sec-head p { margin-top: 14px; font-size: calc(var(--font-scale) * 17px); color: var(--text-secondary); font-weight: 600; }
 
     /* ---------- 功能卡 ---------- */
     .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
@@ -183,17 +212,17 @@
     .grad-amber { background: var(--sun-grad); }
     .grad-green { background: var(--green-grad); }
     .grad-coral { background: var(--coral-grad); }
-    .feature-card h3 { font-size: 20px; font-weight: 800; margin-bottom: 10px; letter-spacing: -.01em; }
-    .feature-card p { font-size: 15px; color: var(--text-secondary); font-weight: 600; line-height: 1.7; }
+    .feature-card h3 { font-size: calc(var(--font-scale) * 20px); font-weight: 800; margin-bottom: 10px; letter-spacing: -.01em; }
+    .feature-card p { font-size: calc(var(--font-scale) * 15px); color: var(--text-secondary); font-weight: 600; line-height: 1.7; }
 
     /* ---------- 我的時光（1:1 還原 App 時光牆 mem-* / hub-cta / btn-sun） ---------- */
     .ts-grid { display: grid; grid-template-columns: 1fr auto; gap: 64px; align-items: center; }
     .ts-copy .kicker {
-        display: inline-block; font-size: 13.5px; font-weight: 800; letter-spacing: .12em;
+        display: inline-block; font-size: calc(var(--font-scale) * 13.5px); font-weight: 800; letter-spacing: .12em;
         color: var(--accent-color); text-transform: uppercase; margin-bottom: 12px;
     }
-    .ts-copy h2 { font-size: clamp(28px, 3.6vw, 40px); font-weight: 800; letter-spacing: -.02em; line-height: 1.25; }
-    .ts-copy > p { margin-top: 14px; font-size: 17px; color: var(--text-secondary); font-weight: 600; max-width: 460px; }
+    .ts-copy h2 { font-size: calc(var(--font-scale) * clamp(28px, 3.6vw, 40px)); font-weight: 800; letter-spacing: -.02em; line-height: 1.25; }
+    .ts-copy > p { margin-top: 14px; font-size: calc(var(--font-scale) * 17px); color: var(--text-secondary); font-weight: 600; max-width: 460px; }
     .ts-points { list-style: none; margin-top: 28px; display: flex; flex-direction: column; gap: 16px; }
     .ts-points li { display: flex; gap: 14px; align-items: flex-start; }
     .ts-points .pt-ic {
@@ -202,8 +231,8 @@
         box-shadow: 0 6px 14px -5px rgba(160, 120, 40, .35);
     }
     .ts-points .pt-ic svg { width: 19px; height: 19px; }
-    .ts-points b { display: block; font-size: 16px; font-weight: 800; }
-    .ts-points span { display: block; font-size: 14px; color: var(--text-secondary); font-weight: 600; margin-top: 2px; line-height: 1.65; }
+    .ts-points b { display: block; font-size: calc(var(--font-scale) * 16px); font-weight: 800; }
+    .ts-points span { display: block; font-size: calc(var(--font-scale) * 14px); color: var(--text-secondary); font-weight: 600; margin-top: 2px; line-height: 1.65; }
 
     /* ---------- 三端協作 ---------- */
     .roles { background: #fff; border-top: 1px solid var(--card-line); border-bottom: 1px solid var(--card-line); }
@@ -214,11 +243,11 @@
     }
     .role-card .icon-chip { margin: 0 auto 20px; width: 64px; height: 64px; border-radius: 22px; }
     .role-card .icon-chip svg { width: 30px; height: 30px; }
-    .role-card h3 { font-size: 21px; font-weight: 800; margin-bottom: 10px; }
-    .role-card p { font-size: 15px; color: var(--text-secondary); font-weight: 600; line-height: 1.7; }
+    .role-card h3 { font-size: calc(var(--font-scale) * 21px); font-weight: 800; margin-bottom: 10px; }
+    .role-card p { font-size: calc(var(--font-scale) * 15px); color: var(--text-secondary); font-weight: 600; line-height: 1.7; }
     .role-card ul { list-style: none; margin-top: 16px; text-align: left; display: inline-block; }
     .role-card li {
-        font-size: 14px; font-weight: 600; color: var(--text-secondary);
+        font-size: calc(var(--font-scale) * 14px); font-weight: 600; color: var(--text-secondary);
         padding: 5px 0 5px 26px; position: relative;
     }
     .role-card li::before {
@@ -236,8 +265,8 @@
     }
     .senior-item .icon-chip { width: 48px; height: 48px; border-radius: 15px; margin: 0; flex-shrink: 0; }
     .senior-item .icon-chip svg { width: 23px; height: 23px; }
-    .senior-item h3 { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
-    .senior-item p { font-size: 14.5px; color: var(--text-secondary); font-weight: 600; line-height: 1.7; }
+    .senior-item h3 { font-size: calc(var(--font-scale) * 18px); font-weight: 800; margin-bottom: 6px; }
+    .senior-item p { font-size: calc(var(--font-scale) * 14.5px); color: var(--text-secondary); font-weight: 600; line-height: 1.7; }
 
     /* ---------- 申請試用帳號區 ---------- */
     .trial { padding-bottom: 88px; }
@@ -252,11 +281,11 @@
         width: 400px; height: 400px; pointer-events: none;
         background: radial-gradient(closest-side, rgba(246, 183, 60, .18), transparent 70%);
     }
-    .trial-card h2 { font-size: clamp(26px, 3.2vw, 36px); font-weight: 800; letter-spacing: -.02em; line-height: 1.3; }
-    .trial-card .sub { margin-top: 12px; font-size: 16px; color: var(--text-secondary); font-weight: 600; max-width: 440px; }
+    .trial-card h2 { font-size: calc(var(--font-scale) * clamp(26px, 3.2vw, 36px)); font-weight: 800; letter-spacing: -.02em; line-height: 1.3; }
+    .trial-card .sub { margin-top: 12px; font-size: calc(var(--font-scale) * 16px); color: var(--text-secondary); font-weight: 600; max-width: 440px; }
 
     .trial-actions { margin-top: 26px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-    .trial-note { font-size: 13px; color: var(--text-muted); font-weight: 600; line-height: 1.7; }
+    .trial-note { font-size: calc(var(--font-scale) * 13px); color: var(--text-muted); font-weight: 600; line-height: 1.7; }
 
     .trial-visual {
         justify-self: center; width: 190px; height: 190px; border-radius: 44px;
@@ -274,8 +303,8 @@
     .foot-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
     .foot-brand { display: flex; align-items: center; gap: 10px; }
     .foot-brand img { width: 32px; height: 32px; border-radius: 10px; }
-    .foot-brand b { font-size: 15px; }
-    footer p { font-size: 13.5px; color: var(--text-muted); font-weight: 600; }
+    .foot-brand b { font-size: calc(var(--font-scale) * 15px); }
+    footer p { font-size: calc(var(--font-scale) * 13.5px); color: var(--text-muted); font-weight: 600; }
 
     /* ---------- RWD ---------- */
     @media (max-width: 920px) {
@@ -291,7 +320,9 @@
         .ts-points { max-width: 420px; margin-left: auto; margin-right: auto; text-align: left; }
         /* 手機：導覽列淨留「申請試用」主按鈕，其餘靜態連結收起。 */
         .nav-links a:not(.nav-cta) { display: none; }
-        .nav-links { gap: 14px; }
+        .nav-links { gap: 10px; }
+        .fs-picker-label { display: none; }
+        .fs-btn { min-width: 26px; height: 26px; }
         .trial-card { grid-template-columns: 1fr; text-align: center; padding: 48px 28px; }
         .trial-card .sub { margin-left: auto; margin-right: auto; }
         .trial-actions { justify-content: center; }
@@ -301,6 +332,15 @@
         * { animation: none !important; transition: none !important; scroll-behavior: auto; }
     }
 </style>
+<script>
+// 字體大小：喺 render 前套用，避免閃一下先變大字；兩頁共用同一個 localStorage key
+(function () {
+    try {
+        var v = localStorage.getItem('silverchat-font-size');
+        if (['small', 'large'].indexOf(v) !== -1) document.documentElement.setAttribute('data-fs', v);
+    } catch (e) {}
+})();
+</script>
 </head>
 <body>
 
@@ -312,6 +352,12 @@
             <span class="name">SilverChat 愛耆易<small>長者的 AI 暖心伙伴</small></span>
         </a>
         <div class="nav-links">
+            <div class="fs-picker" id="fs-picker" role="group" aria-label="字體大小">
+                <span class="fs-picker-label">字體</span>
+                <button type="button" class="fs-btn" data-fs="small"  aria-pressed="false" aria-label="字體：小">小</button>
+                <button type="button" class="fs-btn" data-fs="normal" aria-pressed="true"  aria-label="字體：中">中</button>
+                <button type="button" class="fs-btn" data-fs="large"  aria-pressed="false" aria-label="字體：大">大</button>
+            </div>
             <a href="#features">功能</a>
             <a href="#time">時光碎片</a>
             <a href="#roles">三端協作</a>
@@ -627,6 +673,30 @@
     });
     show(0);
     restart();
+})();
+</script>
+<script>
+// 導覽列字體大小切換：即時套用 + 記低選擇，兩頁共用
+(function () {
+    var picker = document.getElementById('fs-picker');
+    if (!picker) return;
+    var btns = Array.prototype.slice.call(picker.querySelectorAll('.fs-btn'));
+    var VALID = ['small', 'normal', 'large'];
+
+    function apply(v) {
+        if (v === 'normal') document.documentElement.removeAttribute('data-fs');
+        else document.documentElement.setAttribute('data-fs', v);
+        btns.forEach(function (b) {
+            b.setAttribute('aria-pressed', b.dataset.fs === v ? 'true' : 'false');
+        });
+        try { localStorage.setItem('silverchat-font-size', v); } catch (e) {}
+    }
+    btns.forEach(function (b) {
+        b.addEventListener('click', function () { apply(b.dataset.fs); });
+    });
+    var saved = null;
+    try { saved = localStorage.getItem('silverchat-font-size'); } catch (e) {}
+    apply(VALID.indexOf(saved) !== -1 ? saved : 'normal');
 })();
 </script>
 </body>
