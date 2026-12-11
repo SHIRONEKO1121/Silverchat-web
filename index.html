@@ -173,6 +173,12 @@
     .phone-screen img {
         display: block; width: 100%; height: 100%; object-fit: cover;
     }
+    /* 原生 HTML 動畫：iframe 內容固定 390×844，用 scale 貼合電話框 */
+    .phone-screen .app-anim {
+        display: block; width: 390px; height: 844px; border: 0;
+        transform-origin: 0 0; transform: scale(var(--anim-scale, 1));
+    }
+    .phone-screen [hidden] { display: none !important; }
     .phone-block { display: flex; flex-direction: column; align-items: center; width: 100%; }
     /* 截圖切換小圓點 */
     .shot-dots { display: flex; justify-content: center; gap: 8px; margin-top: 18px; }
@@ -392,13 +398,17 @@
             </div>
         </div>
 
-        <!-- 手機截圖：新版 App UI 動畫（第一、二張為 animated WebP，其餘為靜態截圖） -->
+        <!-- 手機截圖：頭兩張係原生 HTML/CSS 動畫（iframe），其餘為靜態截圖 -->
         <div class="phone-block">
             <div class="phone">
                 <div class="phone-screen">
-                    <img id="app-shot" src="assets/screenshots/elderly-home.webp"
-                         alt="SilverChat 愛耆易新主頁：易仔聽緊…聲波球、右上角打字掣、相機掣同底部全部功能把手"
-                         width="560" height="1212" fetchpriority="high">
+                    <iframe class="app-anim" id="app-anim-home" title="SilverChat 愛耆易新主頁動畫：易仔聽緊…聲波球同拉開「全部功能」抽屜"
+                            src="assets/anim-home.html" loading="lazy"></iframe>
+                    <iframe class="app-anim" id="app-anim-confirm" title="SilverChat 愛耆易確認卡動畫：九點提你食藥，啱唔啱？"
+                            src="assets/anim-confirm.html" loading="lazy" hidden></iframe>
+                    <img id="app-shot" src="assets/screenshots/family-home.webp"
+                         alt="SilverChat 愛耆易家人端設定頁：異常情緒警報、長時間冇活動通知偏好開關，同埋已綁定長者"
+                         width="900" height="1956" hidden>
                 </div>
             </div>
             <div class="shot-dots" id="shot-dots" role="group" aria-label="切換 App 畫面"></div>
@@ -628,13 +638,13 @@
 </footer>
 
 <script>
-// Hero 手機截圖輪播：頭兩張係由已確認 UI 設計稿逐幀擷取嘅 animated WebP
+// Hero 手機截圖輪播：頭兩張係原生 HTML/CSS 動畫（iframe，60fps），其餘為靜態截圖
 (function () {
     var shots = [
-        { src: 'assets/screenshots/elderly-home.webp', staticSrc: 'assets/screenshots/elderly-home-static.webp',
+        { anim: 'app-anim-home',
           alt: 'SilverChat 愛耆易新主頁動畫：易仔聽緊…聲波球同拉開「全部功能」抽屜',
           label: '新主頁 · 易仔聽緊' },
-        { src: 'assets/screenshots/confirm-card.webp', staticSrc: 'assets/screenshots/confirm-card-static.webp',
+        { anim: 'app-anim-confirm',
           alt: 'SilverChat 愛耆易確認卡動畫：九點提你食藥，啱唔啱？可講「啱」或撳「要改」',
           label: '語音確認卡' },
         { src: 'assets/screenshots/family-home.webp',
@@ -647,29 +657,42 @@
     var img = document.getElementById('app-shot');
     var dots = document.getElementById('shot-dots');
     var label = document.getElementById('shot-label');
-    if (!img || !dots || !label) return;
+    var screen = document.querySelector('.phone-screen');
+    if (!img || !dots || !label || !screen) return;
     var i = 0, timer = null;
     var buttons = [];
     var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    // iframe 內容固定 390×844，撳電話框實際闊度縮放
+    function fit() {
+        var w = screen.getBoundingClientRect().width;
+        if (w > 0) screen.style.setProperty('--anim-scale', w / 390);
+    }
+    fit();
+    window.addEventListener('resize', fit);
+
     function show(n) {
         i = (n + shots.length) % shots.length;
         var s = shots[i];
-        // 頭兩張係 animated WebP；減少動態效果偏好改用靜態首幀
-        img.src = (reduceMotion && s.staticSrc) ? s.staticSrc : s.src;
-        img.alt = s.alt;
+        shots.forEach(function (o, k) {
+            if (o.anim) {
+                var f = document.getElementById(o.anim);
+                if (f) f.hidden = (k !== i);
+            }
+        });
+        img.hidden = !!s.anim;
+        if (s.src) { img.src = s.src; img.alt = s.alt; }
         label.textContent = s.label;
         buttons.forEach(function (b, k) { b.setAttribute('aria-current', k === i ? 'true' : 'false'); });
     }
     function restart() {
         if (timer) clearInterval(timer);
         // 尊重「減少動態效果」偏好：唔自動輪播
-        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        timer = setInterval(function () { show(i + 1); }, 5000);
+        if (reduceMotion) return;
+        timer = setInterval(function () { show(i + 1); }, 6000);
     }
     shots.forEach(function (s, k) {
-        // 預先解碼，切換時唔會閃
-        var pre = new Image(); pre.src = (reduceMotion && s.staticSrc) ? s.staticSrc : s.src;
+        if (s.src) { var pre = new Image(); pre.src = s.src; }
         var b = document.createElement('button');
         b.type = 'button'; b.className = 'shot-dot';
         b.setAttribute('aria-label', '顯示' + s.label);
@@ -681,7 +704,6 @@
     restart();
 })();
 </script>
-<script>
 // 導覽列字體大小切換：即時套用 + 記低選擇，兩頁共用
 (function () {
     var picker = document.getElementById('fs-picker');
