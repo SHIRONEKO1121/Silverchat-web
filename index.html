@@ -391,13 +391,13 @@
             </div>
         </div>
 
-        <!-- 手機截圖：新版 App UI（由 stage3/www #preview= 實拍） -->
+        <!-- 手機截圖：新版 App UI 動畫（第一、二張為 animated WebP，其餘為靜態截圖） -->
         <div class="phone-block">
             <div class="phone">
                 <div class="phone-screen">
                     <img id="app-shot" src="assets/screenshots/elderly-home.webp"
                          alt="SilverChat 愛耆易新主頁：易仔聽緊…聲波球、右上角打字掣、相機掣同底部全部功能把手"
-                         width="780" height="1688" fetchpriority="high">
+                         width="360" height="779" fetchpriority="high">
                 </div>
             </div>
             <div class="shot-dots" id="shot-dots" role="group" aria-label="切換 App 畫面"></div>
@@ -627,14 +627,14 @@
 </footer>
 
 <script>
-// Hero 手機截圖輪播：由已確認 UI 設計稿實拍，輪流展示新主頁／確認卡／家人／社工端
+// Hero 手機截圖輪播：頭兩張係由已確認 UI 設計稿逐幀擷取嘅 animated WebP
 (function () {
     var shots = [
-        { src: 'assets/screenshots/elderly-home.webp',
-          alt: 'SilverChat 愛耆易新主頁：易仔聽緊…聲波球、右上角打字掣、相機掣同底部全部功能把手',
+        { src: 'assets/screenshots/elderly-home.webp', staticSrc: 'assets/screenshots/elderly-home-static.webp',
+          alt: 'SilverChat 愛耆易新主頁動畫：易仔聽緊…聲波球同拉開「全部功能」抽屜',
           label: '新主頁 · 易仔聽緊' },
-        { src: 'assets/screenshots/confirm-card.webp',
-          alt: 'SilverChat 愛耆易確認卡：九點提你食藥，啱唔啱？可講「啱」或撳「要改」',
+        { src: 'assets/screenshots/confirm-card.webp', staticSrc: 'assets/screenshots/confirm-card-static.webp',
+          alt: 'SilverChat 愛耆易確認卡動畫：九點提你食藥，啱唔啱？可講「啱」或撳「要改」',
           label: '語音確認卡' },
         { src: 'assets/screenshots/family-home.webp',
           alt: 'SilverChat 愛耆易家人端設定頁：異常情緒警報、長時間冇活動通知偏好開關，同埋已綁定長者',
@@ -649,11 +649,13 @@
     if (!img || !dots || !label) return;
     var i = 0, timer = null;
     var buttons = [];
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     function show(n) {
         i = (n + shots.length) % shots.length;
         var s = shots[i];
-        img.src = s.src;
+        // 頭兩張係 animated WebP；減少動態效果偏好改用靜態首幀
+        img.src = (reduceMotion && s.staticSrc) ? s.staticSrc : s.src;
         img.alt = s.alt;
         label.textContent = s.label;
         buttons.forEach(function (b, k) { b.setAttribute('aria-current', k === i ? 'true' : 'false'); });
@@ -666,7 +668,7 @@
     }
     shots.forEach(function (s, k) {
         // 預先解碼，切換時唔會閃
-        var pre = new Image(); pre.src = s.src;
+        var pre = new Image(); pre.src = (reduceMotion && s.staticSrc) ? s.staticSrc : s.src;
         var b = document.createElement('button');
         b.type = 'button'; b.className = 'shot-dot';
         b.setAttribute('aria-label', '顯示' + s.label);
