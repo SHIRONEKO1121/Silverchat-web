@@ -158,8 +158,8 @@
 
     /* ---------- 手機截圖（新版 App UI 實拍） ---------- */
     .phone {
-        width: 300px; margin: 0 auto; background: #FFFDF7;
-        border-radius: 44px; padding: 12px;
+        width: 360px; max-width: 100%; margin: 0 auto; background: #FFFDF7;
+        border-radius: 48px; padding: 14px;
         box-shadow: var(--shadow-lg), inset 0 0 0 2px rgba(160, 120, 40, .1);
         position: relative;
     }
@@ -167,11 +167,12 @@
         border-radius: 32px; overflow: hidden;
         background: var(--bg-color);
         border: 1px solid var(--card-line);
-        aspect-ratio: 500 / 757;
+        aspect-ratio: 440 / 956;
     }
     .phone-screen img {
         display: block; width: 100%; height: 100%; object-fit: cover;
     }
+    .phone-block { display: flex; flex-direction: column; align-items: center; }
     /* 截圖切換小圓點 */
     .shot-dots { display: flex; justify-content: center; gap: 8px; margin-top: 18px; }
     .shot-dot {
@@ -391,15 +392,17 @@
         </div>
 
         <!-- 手機截圖：新版 App UI（由 stage3/www #preview= 實拍） -->
-        <div class="phone">
-            <div class="phone-screen">
-                <img id="app-shot" src="assets/screenshots/elderly-home.webp"
-                     alt="SilverChat 愛耆易對話主頁：易仔聽緊…語音對話球、右上角打字模式、相機掣同底部全部功能"
-                     width="500" height="757" fetchpriority="high">
+        <div class="phone-block">
+            <div class="phone">
+                <div class="phone-screen">
+                    <img id="app-shot" src="assets/screenshots/elderly-home.webp"
+                         alt="SilverChat 愛耆易新主頁：易仔聽緊…聲波球、右上角打字掣、相機掣同底部全部功能把手"
+                         width="780" height="1688" fetchpriority="high">
+                </div>
             </div>
+            <div class="shot-dots" id="shot-dots" role="group" aria-label="切換 App 畫面"></div>
+            <div class="shot-label" id="shot-label"></div>
         </div>
-        <div class="shot-dots" id="shot-dots" role="group" aria-label="切換 App 畫面"></div>
-        <div class="shot-label" id="shot-label"></div>
     </div>
 </header>
 
@@ -485,12 +488,12 @@
             </ul>
         </div>
 
-        <!-- 手機截圖：新版「我的時光」（由 stage3/www #preview=tf-hub-screen 實拍） -->
+        <!-- 手機截圖：「我的回憶」v2 新版介面 -->
         <div class="phone">
             <div class="phone-screen">
                 <img src="assets/screenshots/time-fragments.webp"
-                     alt="SilverChat 愛耆易「我的回憶」內頁：按人物同地方分類，展示船廠第一日、細個陣時嘅長洲捉蟹等時光碎片卡"
-                     width="500" height="757" loading="lazy">
+                     alt="SilverChat 愛耆易「我的回憶」新版介面：47 段回憶、搵回憶語音搜尋、合集卡片同人物分類"
+                     width="780" height="1688" loading="lazy">
             </div>
         </div>
     </div>
@@ -624,15 +627,15 @@
 </footer>
 
 <script>
-// Hero 手機截圖輪播：由新版 App UI 實拍，輪流展示長者／時光碎片／家人／社工端
+// Hero 手機截圖輪播：由已確認 UI 設計稿實拍，輪流展示新主頁／確認卡／家人／社工端
 (function () {
     var shots = [
         { src: 'assets/screenshots/elderly-home.webp',
-          alt: 'SilverChat 愛耆易對話主頁：易仔聽緊…語音對話球、右上角打字模式、相機掣同底部全部功能',
-          label: '對話主頁 · 易仔聽緊' },
-        { src: 'assets/screenshots/time-fragments.webp',
-          alt: 'SilverChat 愛耆易「我的回憶」內頁：按人物同地方分類，展示船廠第一日、細個陣時嘅長洲捉蟹等時光碎片卡',
-          label: '我的時光 · 我的回憶' },
+          alt: 'SilverChat 愛耆易新主頁：易仔聽緊…聲波球、右上角打字掣、相機掣同底部全部功能把手',
+          label: '新主頁 · 易仔聽緊' },
+        { src: 'assets/screenshots/confirm-card.webp',
+          alt: 'SilverChat 愛耆易確認卡：九點提你食藥，啱唔啱？可講「啱」或撳「要改」',
+          label: '語音確認卡' },
         { src: 'assets/screenshots/family-home.webp',
           alt: 'SilverChat 愛耆易家人端設定頁：異常情緒警報、長時間冇活動通知偏好開關，同埋已綁定長者',
           label: '家人端 · 設定' },
