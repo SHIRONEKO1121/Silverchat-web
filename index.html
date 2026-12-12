@@ -165,18 +165,23 @@
         position: relative;
     }
     .phone-screen {
+        position: relative;
         border-radius: 32px; overflow: hidden;
         background: var(--bg-color);
         border: 1px solid var(--card-line);
         aspect-ratio: 440 / 956;
     }
-    .phone-screen img {
-        display: block; width: 100%; height: 100%; object-fit: cover;
-    }
-    /* 原生 HTML 動畫：iframe 內容固定 390×844，用 scale 貼合電話框 */
+    /* 原生 HTML 動畫：內容固定 390×844，絕對定位 + scale 貼合電話框。
+       必須抽離文檔流，否則 iframe 自身尺寸會撐闊 grid 欄，令旁邊文字被推出畫面。 */
     .phone-screen .app-anim {
+        position: absolute; top: 0; left: 0;
         display: block; width: 390px; height: 844px; border: 0;
         transform-origin: 0 0; transform: scale(var(--anim-scale, 1));
+    }
+    /* 靜態截圖同樣抽離文檔流，三種狀態共用同一個框，版面尺寸唔會跳 */
+    .phone-screen img {
+        position: absolute; top: 0; left: 0;
+        display: block; width: 100%; height: 100%; object-fit: cover;
     }
     .phone-screen [hidden] { display: none !important; }
     .phone-block { display: flex; flex-direction: column; align-items: center; width: 100%; }
@@ -704,6 +709,7 @@
     restart();
 })();
 </script>
+<script>
 // 導覽列字體大小切換：即時套用 + 記低選擇，兩頁共用
 (function () {
     var picker = document.getElementById('fs-picker');
