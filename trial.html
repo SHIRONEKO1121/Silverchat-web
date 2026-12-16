@@ -70,9 +70,9 @@ h1 { font-size: 1.85rem; font-weight: 800; letter-spacing: -.02em; }
 .role-btn[aria-pressed="true"] {
     border-color: var(--sun-deep); background: rgba(240,160,40,.12);
 }
-.role-emoji { font-size: 30px; flex: none; }
+.role-emoji { font-size: 30px; flex: none; width: 44px; text-align: center; }
 .role-text { display: flex; flex-direction: column; gap: 3px; }
-.role-desc { font-size: .85rem; font-weight: 600; color: var(--text-secondary); }
+.role-desc { font-size: .85rem; font-weight: 600; color: var(--text-secondary); text-wrap: balance; }
 
 /* ── 輸入欄 ── */
 .field { margin-top: 18px; }
@@ -154,7 +154,7 @@ input[type="tel"] { -webkit-appearance: none; }
 .btn-ghost:active { transform: scale(.97); }
 
 footer { margin-top: 34px; text-align: center; font-size: .85rem; color: var(--text-muted); line-height: 1.8; }
-footer a { color: var(--accent-color); text-decoration: none; font-weight: 700; }
+footer a { color: var(--accent-color); text-decoration: none; font-weight: 700; display: inline-block; padding: 10px 12px; }
 </style>
 <script>
 // 字體大小：喺 render 前套用，避免閃一下先變大字；兩頁共用同一個 localStorage key
