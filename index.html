@@ -183,8 +183,10 @@
     .phone-screen .app-anim {
         position: absolute; top: 0; left: 0;
         display: block; width: 390px; height: 844px; border: 0;
-        transform-origin: 0 0; transform: scale(var(--anim-scale, 1));
+        transform-origin: 0 0; transform: translateX(var(--anim-x, 0px)) scale(var(--anim-scale, 1));
     }
+    /* 未輪到嘅動畫只係隱形、唔好 display:none：保持已載入同已排版，切換時唔會白一下再跳字 */
+    .phone-screen .app-anim[hidden] { display: block !important; visibility: hidden; }
     /* 靜態截圖同樣抽離文檔流，三種狀態共用同一個框，版面尺寸唔會跳 */
     .phone-screen img {
         position: absolute; top: 0; left: 0;
@@ -492,12 +494,12 @@
         <div class="phone-block">
             <div class="phone">
                 <div class="phone-screen">
-                    <iframe class="app-anim" id="app-anim-home" title="SilverChat 愛耆易新主頁動畫：易仔聽緊…聲波球同拉開「全部功能」抽屜"
-                            src="assets/anim-home.html" loading="lazy"></iframe>
+                    <iframe class="app-anim" id="app-anim-home" title="SilverChat 愛耆易新主頁動畫：易仔聽緊…（易仔眨眼），再拉開「全部功能」抽屜"
+                            src="assets/anim-home.html?v=20261217"></iframe>
                     <iframe class="app-anim" id="app-anim-confirm" title="SilverChat 愛耆易確認卡動畫：九點提你食藥，啱唔啱？"
-                            src="assets/anim-confirm.html" loading="lazy" hidden></iframe>
-                    <img id="app-shot" src="assets/screenshots/family-home.webp"
-                         alt="SilverChat 愛耆易家人端設定頁：異常情緒警報、長時間冇活動通知偏好開關，同埋已綁定長者"
+                            src="assets/anim-confirm.html?v=20261217" hidden></iframe>
+                    <img id="app-shot" src="assets/screenshots/family-home.webp?v=20261217"
+                         alt="SilverChat 愛耆易家人端設定頁：異常情緒警報、長時間冇活動通知開關，同埋已綁定長者陳伯伯"
                          width="900" height="1956" hidden>
                 </div>
             </div>
@@ -589,12 +591,12 @@
             </ul>
         </div>
 
-        <!-- 手機截圖：「我的回憶」v2 新版介面 -->
+        <!-- 手機截圖：App v3.1.2「我的回憶」實際畫面（示範資料） -->
         <div class="phone">
             <div class="phone-screen">
-                <img src="assets/screenshots/time-fragments.webp"
-                     alt="SilverChat 愛耆易「我的回憶」新版介面：47 段回憶、搵回憶語音搜尋、合集卡片同人物分類"
-                     width="780" height="1688" loading="lazy">
+                <img src="assets/screenshots/time-fragments.webp?v=20261217"
+                     alt="SilverChat 愛耆易「我的回憶」：11 段回憶，可打字或者叫易仔搵回憶，按家庭、工作合集同阿媽、阿爸等人物分類"
+                     width="900" height="1956" loading="lazy">
             </div>
         </div>
     </div>
@@ -757,16 +759,16 @@
 (function () {
     var shots = [
         { anim: 'app-anim-home',
-          alt: 'SilverChat 愛耆易新主頁動畫：易仔聽緊…聲波球同拉開「全部功能」抽屜',
-          label: '新主頁 · 易仔聽緊' },
+          alt: 'SilverChat 愛耆易新主頁動畫：易仔聽緊…（易仔眨眼），再拉開「全部功能」抽屜',
+          label: '新主頁 · 易仔聽緊', ms: 8000 },
         { anim: 'app-anim-confirm',
-          alt: 'SilverChat 愛耆易確認卡動畫：九點提你食藥，啱唔啱？可講「啱」或撳「要改」',
-          label: '語音確認卡' },
-        { src: 'assets/screenshots/family-home.webp',
-          alt: 'SilverChat 愛耆易家人端設定頁：異常情緒警報、長時間冇活動通知偏好開關，同埋已綁定長者',
+          alt: 'SilverChat 愛耆易確認卡動畫：九點提你食藥，啱唔啱？講「啱」之後變綠色「好，記低咗」',
+          label: '語音確認卡', ms: 14000 },
+        { src: 'assets/screenshots/family-home.webp?v=20261217',
+          alt: 'SilverChat 愛耆易家人端設定頁：異常情緒警報、長時間冇活動通知開關，同埋已綁定長者陳伯伯',
           label: '家人端 · 設定' },
-        { src: 'assets/screenshots/social-worker-home.webp',
-          alt: 'SilverChat 愛耆易社工端主頁：6 個個案、3 條警報未處理，陳伯伯同黃婆婆狀態良好，李婆婆同張伯有待跟進',
+        { src: 'assets/screenshots/social-worker-home.webp?v=20261217',
+          alt: 'SilverChat 愛耆易社工端主頁：6 個個案、3 條警報未處理，李婆婆同梁婆婆有情緒警報，陳伯伯同黃婆婆狀態良好',
           label: '社工端主頁' }
     ];
     var img = document.getElementById('app-shot');
@@ -778,13 +780,23 @@
     var buttons = [];
     var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // iframe 內容固定 390×844，撳電話框實際闊度縮放
+    // iframe 內容固定 390×844：按電話框內框（唔計邊框）做 cover 縮放並水平置中，
+    // 唔會凸出 2px 或者底部留一條縫。用 ResizeObserver，字體大小切換令欄寬改變時都會跟住調。
     function fit() {
-        var w = screen.getBoundingClientRect().width;
-        if (w > 0) screen.style.setProperty('--anim-scale', w / 390);
+        var w = screen.clientWidth, h = screen.clientHeight;
+        if (!w || !h) return;
+        var k = Math.max(w / 390, h / 844);
+        screen.style.setProperty('--anim-scale', k);
+        screen.style.setProperty('--anim-x', ((w - 390 * k) / 2) + 'px');
     }
     fit();
-    window.addEventListener('resize', fit);
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(screen);
+    else window.addEventListener('resize', fit);
+
+    // 每次切到動畫都由頭播，唔好喺中途（例如抽屜半開）突然出現
+    function rewind(f) {
+        try { f.contentDocument.getAnimations().forEach(function (a) { a.currentTime = 0; }); } catch (e) {}
+    }
 
     function show(n) {
         i = (n + shots.length) % shots.length;
@@ -792,7 +804,7 @@
         shots.forEach(function (o, k) {
             if (o.anim) {
                 var f = document.getElementById(o.anim);
-                if (f) f.hidden = (k !== i);
+                if (f) { if (k === i && f.hidden) rewind(f); f.hidden = (k !== i); }
             }
         });
         img.hidden = !!s.anim;
@@ -800,11 +812,12 @@
         label.textContent = s.label;
         buttons.forEach(function (b, k) { b.setAttribute('aria-current', k === i ? 'true' : 'false'); });
     }
+    // 每張停留時間跟動畫長度（播完一輪先轉），靜態截圖 6 秒
     function restart() {
-        if (timer) clearInterval(timer);
+        if (timer) clearTimeout(timer);
         // 尊重「減少動態效果」偏好：唔自動輪播
         if (reduceMotion) return;
-        timer = setInterval(function () { show(i + 1); }, 6000);
+        timer = setTimeout(function () { show(i + 1); restart(); }, shots[i].ms || 6000);
     }
     shots.forEach(function (s, k) {
         if (s.src) { var pre = new Image(); pre.src = s.src; }
